@@ -1,0 +1,338 @@
+/**
+ * ARABIC FONT FIX - WhatsApp Business Platform
+ * حل مشاكل عرض الخط العربي
+ * 
+ * @version 1.0
+ * @author Abdullah
+ * @date November 2025
+ */
+
+/* ========================================
+   Font Import - Google Fonts Arabic
+   ======================================== */
+
+/* Import multiple Arabic fonts as fallback */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+/* ========================================
+   Universal Font Fixing
+   ======================================== */
+
+/* Force Arabic fonts on all elements */
+*,
+*::before,
+*::after {
+    font-family: 'Tajawal', 'Cairo', 'Amiri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Arabic', 'Microsoft YaHei', sans-serif !important;
+}
+
+/* ========================================
+   HTML & Body Base
+   ======================================== */
+
+html {
+    /* Unicode support */
+    -webkit-font-feature-settings: "liga", "kern", "calt", "kern";
+    font-feature-settings: "liga", "kern", "calt", "kern";
+    
+    /* Text rendering optimization */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    
+    /* Font smoothing */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+    direction: rtl !important;
+    text-align: right !important;
+    
+    /* Character encoding */
+    unicode-bidi: embed;
+    
+    /* Improve Arabic text rendering */
+    font-variant-ligatures: normal;
+    font-variant-numeric: normal;
+    font-variant-caps: normal;
+}
+
+/* ========================================
+   Text Elements
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+    font-weight: 700 !important;
+    unicode-bidi: embed;
+}
+
+p, span, div, label {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+    unicode-bidi: embed;
+}
+
+/* Buttons */
+.btn, button {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+    font-weight: 600 !important;
+}
+
+/* Form elements */
+input, textarea, select {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+}
+
+/* Navigation */
+.navbar, .nav-link {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+}
+
+/* ========================================
+   Unicode & Encoding Fixes
+   ======================================== */
+
+/* Fix Unicode display issues */
+.unicode-fix {
+    unicode-bidi: bidi-override !important;
+    direction: rtl !important;
+}
+
+/* Fix mixed content (Arabic + English) */
+.mixed-content {
+    unicode-bidi: plaintext !important;
+}
+
+/* Force RTL for Arabic text */
+.arabic-text {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: embed !important;
+}
+
+/* ========================================
+   Specific Bootstrap Overrides
+   ======================================== */
+
+/* Bootstrap components */
+.navbar-brand,
+.nav-link,
+.dropdown-item,
+.btn,
+.card-title,
+.card-text,
+.alert,
+.modal-title,
+.modal-body,
+.form-label,
+.form-control,
+.form-select {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+}
+
+/* ========================================
+   Character Encoding Classes
+   ======================================== */
+
+/* Use this class if text appears garbled */
+.fix-encoding {
+    font-family: 'Tajawal', 'Cairo', sans-serif !important;
+    unicode-bidi: isolate !important;
+    direction: rtl !important;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-feature-settings: "liga" on, "calt" on, "kern" on;
+    font-feature-settings: "liga" on, "calt" on, "kern" on;
+}
+
+/* Force UTF-8 display */
+.force-utf8 {
+    unicode-bidi: bidi-override !important;
+    text-transform: none !important;
+    font-variant: normal !important;
+}
+
+/* ========================================
+   Debugging Classes
+   ======================================== */
+
+/* Add this class to test elements */
+.debug-arabic {
+    background: rgba(255, 255, 0, 0.1) !important;
+    border: 1px solid orange !important;
+    font-family: 'Tajawal' !important;
+    direction: rtl !important;
+}
+
+/* Show font being used */
+.show-font::before {
+    content: attr(data-font) " - ";
+    font-size: 0.8em;
+    color: red;
+}
+
+/* ========================================
+   Font Loading Optimization
+   ======================================== */
+
+/* Ensure fonts load quickly */
+.font-display-swap {
+    font-display: swap;
+}
+
+/* Preload critical fonts */
+.preload-fonts::before {
+    content: '';
+    font-family: 'Tajawal';
+    font-weight: 400;
+    font-display: block;
+    visibility: hidden;
+    position: absolute;
+}
+
+/* ========================================
+   Mobile Font Fixes
+   ======================================== */
+
+@media (max-width: 768px) {
+    body {
+        font-size: 16px !important; /* Prevent iOS zoom */
+        -webkit-text-size-adjust: none;
+    }
+    
+    input, select, textarea {
+        font-size: 16px !important; /* Prevent iOS zoom on form focus */
+    }
+}
+
+/* ========================================
+   Browser-Specific Fixes
+   ======================================== */
+
+/* Chrome/Safari */
+@supports (-webkit-appearance: none) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-stroke: 0.01em transparent;
+    }
+}
+
+/* Firefox */
+@-moz-document url-prefix() {
+    body {
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Edge/IE */
+@supports (-ms-ime-align: auto) {
+    body {
+        font-feature-settings: "kern" 1;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    * {
+        font-family: 'Arial Unicode MS', Arial, sans-serif !important;
+        color: black !important;
+    }
+}
+
+/* ========================================
+   High Contrast Mode
+   ======================================== */
+
+@media (prefers-contrast: high) {
+    body {
+        font-weight: 600 !important;
+    }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+/* Screen readers */
+[lang="ar"] {
+    direction: rtl;
+    unicode-bidi: embed;
+}
+
+/* Focus states */
+*:focus {
+    outline: 2px solid #25D366;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   Emergency Text Fix
+   ======================================== */
+
+/* If nothing else works, use this class */
+.emergency-fix {
+    font-family: Arial, sans-serif !important;
+    direction: rtl !important;
+    unicode-bidi: plaintext !important;
+    text-align: right !important;
+    
+    /* Force re-render */
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* ========================================
+   Common Arabic Text Samples for Testing
+   ======================================== */
+
+/* 
+Add this HTML for testing:
+
+<div class="test-arabic">
+    <h1>مرحباً بك في منصة واتساب</h1>
+    <p>أرسل الفواتير عبر واتساب تلقائياً</p>
+    <button class="btn btn-success">ابدأ التجربة المجانية</button>
+</div>
+*/
+
+.test-arabic {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.test-arabic h1 {
+    color: #25D366;
+    margin-bottom: 10px;
+}
+
+.test-arabic p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   Usage Instructions
+   ======================================== */
+
+/*
+
+USAGE:
+1. Add this CSS file AFTER Bootstrap and BEFORE your custom CSS
+2. If text still appears garbled, add class="fix-encoding" to the element
+3. For debugging, add class="debug-arabic" to see what's happening
+4. Test with the .test-arabic sample HTML
+
+LOADING ORDER:
+1. <link href="Google Fonts">
+2. <link href="Bootstrap RTL">
+3. <link href="arabic-font-fix.css">  ← This file
+4. <link href="your-custom.css">
+
+*/

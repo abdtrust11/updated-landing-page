@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WhatsApp Platform - أرسل الفواتير عبر واتساب تلقائياً من أي نظام ERP">
+    <meta name="keywords" content="WhatsApp Business, API, Odoo, SAP, Oracle, ERP Integration, WhatsApp Invoicing">
+    <title>WhatsApp Platform - أرسل الفواتير عبر واتساب تلقائياً</title>
+    
+    <!-- Google Fonts - Tajawal (Arabic) - MUST BE FIRST -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Arabic Font Fix - CRITICAL -->
+    <link rel="stylesheet" href="arabic-font-fix.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modals.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-whatsapp text-success fs-3"></i>
+                <span class="ms-2">WhatsApp Platform</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">المميزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">كيف يعمل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#integrations">التكاملات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">الأسعار</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">الأسئلة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-success ms-3" href="#signup">جرب مجاناً</a>
+                    </li>
+					<li class="nav-item">
+						<a class="btn btn-outline-primary ms-3" href="login.html">
+							<i class="bi bi-box-arrow-in-right me-2"></i>
+							تسجيل الدخول
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="btn btn-success ms-2" href="signup.html">
+							<i class="bi bi-person-plus me-2"></i>
+							إنشاء حساب
+						</a>
+					</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-light" id="home">
+        <div class="container">
+            <div class="row align-items-center min-vh-100 py-5">
+                <div class="col-lg-6 text-center text-lg-end">
+                    <h1 class="display-3 fw-bold mb-4">
+                        أرسل الفواتير عبر واتساب <span class="text-success">تلقائياً</span>
+                    </h1>
+                    <p class="lead mb-4 text-muted">
+                        من أي نظام في 5 دقائق فقط
+                    </p>
+                    <p class="fs-5 mb-5">
+                        يعمل مع SAP، Oracle، Odoo، NetSuite، وأكثر من 50 نظام آخر
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-end mb-4">
+                        <a href="#signup" class="btn btn-success btn-lg px-5 py-3">
+                            <i class="bi bi-play-circle me-2"></i>
+                            ابدأ تجربة مجانية
+                        </a>
+                        <a href="#demo" class="btn btn-outline-dark btn-lg px-5 py-3">
+                            <i class="bi bi-camera-video me-2"></i>
+                            شاهد العرض
+                        </a>
+                    </div>
+                    <div class="d-flex gap-4 justify-content-center justify-content-lg-end text-muted">
+                        <small><i class="bi bi-check-circle-fill text-success me-1"></i> تجربة 14 يوم مجاناً</small>
+                        <small><i class="bi bi-check-circle-fill text-success me-1"></i> 100 رسالة مجانية</small>
+                        <small><i class="bi bi-check-circle-fill text-success me-1"></i> بدون بطاقة ائتمان</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="hero-image text-center">
+                        <div class="card shadow-lg border-0 p-4">
+                            <div class="stats-box">
+                                <div class="row g-4">
+                                    <div class="col-6">
+                                        <div class="stat-card p-3 bg-light rounded">
+                                            <h3 class="text-success fw-bold mb-0">98%</h3>
+                                            <p class="mb-0 small">معدل الفتح</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-card p-3 bg-light rounded">
+                                            <h3 class="text-success fw-bold mb-0">2 ث</h3>
+                                            <p class="mb-0 small">وقت التسليم</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-card p-3 bg-light rounded">
+                                            <h3 class="text-success fw-bold mb-0">50%</h3>
+                                            <p class="mb-0 small">دفع أسرع</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-card p-3 bg-light rounded">
+                                            <h3 class="text-success fw-bold mb-0">100%</h3>
+                                            <p class="mb-0 small">تلقائي</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">هل ما زلت ترسل الفواتير عبر البريد؟</h2>
+                <p class="lead text-muted">البريد الإلكتروني لم يعد فعالاً في 2025</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="problem-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">معدل فتح 20% فقط</h5>
+                        <p class="text-muted">معظم البريد يذهب للسبام أو يتم تجاهله لأيام</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="problem-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-clock-history text-danger fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">دفعات بطيئة</h5>
+                        <p class="text-muted">العملاء يقولون "لم أرى الفاتورة"</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="problem-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-person-x-fill text-danger fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">متابعة يدوية</h5>
+                        <p class="text-muted">فريقك يضيع ساعات في المطاردة</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="problem-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-cash-stack text-danger fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">خسارة في الإيرادات</h5>
+                        <p class="text-muted">الدفعات المتأخرة تؤثر على السيولة</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <h4 class="text-danger fw-bold">البريد الإلكتروني معطل. عملاؤك على واتساب.</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="py-5 bg-success-subtle">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    تعرف على WhatsApp Platform
+                </h2>
+                <p class="lead">إرسال الفواتير الذي يعمل فعلاً</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="solution-card text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-lightning-charge-fill text-warning fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">معدل فتح 98%</h5>
+                        <p class="text-muted">العملاء يرون الفواتير خلال ثوانٍ، وليس أيام</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="solution-card text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-alarm-fill text-primary fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">دفع أسرع 50%</h5>
+                        <p class="text-muted">التسليم الفوري يعني استجابة ودفع أسرع</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="solution-card text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-robot text-info fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">100% تلقائي</h5>
+                        <p class="text-muted">ضبط مرة واحدة، الفواتير ترسل تلقائياً للأبد</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="solution-card text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-plug-fill text-success fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">يعمل مع كل شيء</h5>
+                        <p class="text-muted">SAP، Oracle، Odoo، NetSuite، Salesforce، +50 نظام</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-5 bg-white" id="how-it-works">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">3 خطوات بسيطة للبدء</h2>
+                <p class="lead text-muted">جاهز للعمل في أقل من 5 دقائق</p>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="step-card text-center">
+                        <div class="step-number mb-4">
+                            <span class="badge bg-success rounded-circle p-3 fs-3">1</span>
+                        </div>
+                        <div class="step-icon mb-3">
+                            <i class="bi bi-puzzle-fill text-success fs-1"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">اربط نظامك</h4>
+                        <p class="text-muted mb-4">
+                            اختر نظام ERP من القائمة، أو استخدم API البسيط. يستغرق 5 دقائق.
+                        </p>
+                        <div class="list-group text-end">
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>Odoo (Plug & Play)</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>SAP (عبر n8n أو API)</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>Oracle (عبر n8n أو API)</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>نظام مخصص (REST API)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card text-center">
+                        <div class="step-number mb-4">
+                            <span class="badge bg-success rounded-circle p-3 fs-3">2</span>
+                        </div>
+                        <div class="step-icon mb-3">
+                            <i class="bi bi-gear-fill text-success fs-1"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">اضبط مرة واحدة</h4>
+                        <p class="text-muted mb-4">
+                            أخبرنا أي الفواتير ترسل ومتى. نحن نتولى الباقي.
+                        </p>
+                        <div class="list-group text-end">
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>إرسال تلقائي عند التأكيد</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>إرسال مجدول</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>موافقة يدوية</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>قواعد مخصصة</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card text-center">
+                        <div class="step-number mb-4">
+                            <span class="badge bg-success rounded-circle p-3 fs-3">3</span>
+                        </div>
+                        <div class="step-icon mb-3">
+                            <i class="bi bi-rocket-takeoff-fill text-success fs-1"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">أتمتة للأبد</h4>
+                        <p class="text-muted mb-4">
+                            كل فاتورة تصل إلى واتساب عميلك تلقائياً. مع مرفق PDF.
+                        </p>
+                        <div class="list-group text-end">
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>مرفقات PDF</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>قوالب احترافية</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>تأكيد التسليم</div>
+                            <div class="list-group-item border-0"><i class="bi bi-check-circle-fill text-success me-2"></i>إيصالات القراءة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#signup" class="btn btn-success btn-lg px-5 py-3">
+                    جرب مجاناً - بدون بطاقة ائتمان ←
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light" id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">كل ما تحتاجه. لا شيء لا تحتاجه.</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-file-earmark-pdf-fill text-danger fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">مرفقات PDF</h5>
+                        <p class="text-muted">أرسل الفواتير كملفات PDF احترافية</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-globe text-primary fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">متعدد اللغات</h5>
+                        <p class="text-muted">العربية، الإنجليزية، والمزيد من اللغات</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-bar-chart-fill text-warning fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">تحليلات فورية</h5>
+                        <p class="text-muted">تتبع التسليم والفتح والمشاركة</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-shield-fill-check text-success fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">أمان على مستوى البنوك</h5>
+                        <p class="text-muted">بياناتك مشفرة ومحمية</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-robot text-info fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">Chatbot AI</h5>
+                        <p class="text-muted">ردود تلقائية على الأسئلة الشائعة</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-people-fill text-primary fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">رسائل جماعية</h5>
+                        <p class="text-muted">أرسل للمئات دفعة واحدة</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-file-text-fill text-success fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">قوالب مخصصة</h5>
+                        <p class="text-muted">علّم رسائلك بطريقتك</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 text-center h-100">
+                        <i class="bi bi-headset text-warning fs-1 mb-3"></i>
+                        <h5 class="fw-bold mb-3">دعم 24/7</h5>
+                        <p class="text-muted">نحن هنا عندما تحتاجنا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-5 bg-white" id="pricing">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">أسعار بسيطة وشفافة</h2>
+                <p class="lead text-muted">ابدأ مجاناً. ترقية في أي وقت. إلغاء في أي وقت.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Trial Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <h5 class="card-title fw-bold mb-4">تجربة مجانية</h5>
+                            <div class="price mb-4">
+                                <h2 class="display-4 fw-bold">$0</h2>
+                                <p class="text-muted">لمدة 14 يوم</p>
+                            </div>
+                            <ul class="list-unstyled text-end mb-4">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>100 رسالة مضمنة</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>جميع المميزات مفتوحة</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>بدون بطاقة ائتمان</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>إلغاء في أي وقت</li>
+                            </ul>
+                            <a href="#signup" class="btn btn-outline-success w-100">ابدأ التجربة</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starter Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <span class="badge bg-warning text-dark mb-3">الأكثر شعبية</span>
+                            <h5 class="card-title fw-bold mb-4">مبتدئ</h5>
+                            <div class="price mb-4">
+                                <h2 class="display-4 fw-bold">$49</h2>
+                                <p class="text-muted">/شهرياً</p>
+                            </div>
+                            <ul class="list-unstyled text-end mb-4">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>1,000 رسالة/شهر</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>حساب مستخدم واحد</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>جميع التكاملات</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>دعم عبر البريد</li>
+                                <li class="mb-2 text-muted small">مثالي للشركات الصغيرة</li>
+                            </ul>
+                            <a href="#signup" class="btn btn-success w-100">ابدأ الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card border-success border-2 shadow h-100">
+                        <div class="card-body p-4 text-center">
+                            <h5 class="card-title fw-bold mb-4">احترافي</h5>
+                            <div class="price mb-4">
+                                <h2 class="display-4 fw-bold">$99</h2>
+                                <p class="text-muted">/شهرياً</p>
+                            </div>
+                            <ul class="list-unstyled text-end mb-4">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>5,000 رسالة/شهر</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>5 حسابات مستخدمين</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>دعم ذو أولوية</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>الوصول لـ API</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>تحليلات متقدمة</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>قوالب مخصصة</li>
+                            </ul>
+                            <a href="#signup" class="btn btn-success w-100">ابدأ الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <h5 class="card-title fw-bold mb-4">مؤسسات</h5>
+                            <div class="price mb-4">
+                                <h2 class="display-4 fw-bold">$199</h2>
+                                <p class="text-muted">/شهرياً</p>
+                            </div>
+                            <ul class="list-unstyled text-end mb-4">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>20,000 رسالة/شهر</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>مستخدمين غير محدودين</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>دعم مخصص</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>موصلات مخصصة</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>ضمان SLA</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>خيار White-label</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-outline-success w-100">اتصل بالمبيعات</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light" id="faq">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">الأسئلة الشائعة</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    كيف يعمل؟
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    تقوم بربط نظام ERP الخاص بك (مثل SAP أو Odoo) بمنصتنا باستخدام طرق التكامل البسيطة لدينا. عندما تنشئ فاتورة، يتم إرسالها تلقائياً إلى واتساب عميلك مع مرفق PDF. تستغرق العملية بأكملها 2-3 ثوانٍ.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    أي الأنظمة تدعمونها؟
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    نعمل مع جميع الأنظمة! لدينا موديولات جاهزة لـ Odoo، قوالب n8n لـ SAP/Oracle/NetSuite، و REST API يعمل مع أي نظام. إذا كان يمكنه إجراء مكالمة API، فهو يعمل.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    هل هو آمن؟
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    بالتأكيد. نستخدم التشفير على مستوى البنوك، نمتثل لـ GDPR، ولا نقوم أبداً بتخزين أرقام هواتف العملاء لفترة أطول من اللازم. بياناتك آمنة معنا.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    كم من الوقت يستغرق الإعداد؟
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <ul class="list-unstyled">
+                                        <li>• لـ Odoo: 5 دقائق</li>
+                                        <li>• لـ SAP/Oracle مع n8n: 15-30 دقيقة</li>
+                                        <li>• لـ API المخصص: 1-2 ساعة (إذا كان لديك مطور)</li>
+                                    </ul>
+                                    نوفر قوالب وأدلة لكل شيء.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    هل يمكنني التجربة قبل الشراء؟
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    نعم! نقدم تجربة مجانية لمدة 14 يوماً مع 100 رسالة مجانية. بدون بطاقة ائتمان مطلوبة. جرب جميع المميزات بدون مخاطرة.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    هل يحتاج عملائي لفعل أي شيء؟
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    لا! يتلقون الفاتورة على واتساب الخاص بهم مثل أي رسالة أخرى. يمكنهم فتح PDF، تحميله، أو إرساله لفريق المحاسبة الخاص بهم.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                    هل يمكنني الإلغاء في أي وقت؟
+                                </button>
+                            </h2>
+                            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    نعم، قم بالإلغاء في أي وقت بنقرة واحدة. بدون أسئلة، بدون رسوم إلغاء.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-success text-white" id="signup">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 text-center text-lg-end mb-4 mb-lg-0">
+                    <h2 class="display-5 fw-bold mb-3">هل أنت مستعد لإحداث ثورة في الفواتير؟</h2>
+                    <p class="lead mb-3">انضم إلى أكثر من 500 شركة ترسل الفواتير بالطريقة الذكية</p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-end">
+                        <span><i class="bi bi-check-circle-fill me-1"></i> إعداد في 5 دقائق</span>
+                        <span><i class="bi bi-check-circle-fill me-1"></i> بدون بطاقة ائتمان</span>
+                        <span><i class="bi bi-check-circle-fill me-1"></i> 100 رسالة مجانية</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <a href="#" class="btn btn-light btn-lg px-5 py-3 fw-bold">ابدأ تجربتك المجانية ←</a>
+                </div>
+            </div>
+        </div>
+    </section>
+	
+	<footer class="enhanced-footer">
+		<!-- انسخ كامل محتوى enhanced-footer.html هنا -->
+		<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Footer - WhatsApp Platform</title>
+    
+    <!-- Bootstrap 5 RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+	
+	<!-- في <head> section قبل </head> -->
+	<link rel="stylesheet" href="enhanced-footer-styles.css">
+    
+    <!-- Google Fonts - Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Enhanced Footer Styles */
+        .enhanced-footer {
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 50%, #25D366 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enhanced-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .footer-main {
+            padding: 60px 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            margin-bottom: 25px;
+        }
+
+        .footer-brand h5 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: #25D366;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: white;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer-links a i {
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover i {
+            opacity: 1;
+        }
+
+        /* Newsletter Section */
+        .newsletter-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+
+        .newsletter-box h6 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-box p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-form button {
+            padding: 12px 25px;
+            background: white;
+            color: #25D366;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #25D366;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .footer-copyright i {
+            color: #FF4B4B;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal-links a:hover {
+            color: white;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .back-to-top i {
+            font-size: 24px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-main {
+                padding: 40px 0 20px;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-legal-links {
+                justify-content: center;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .back-to-top i {
+                font-size: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Optional: WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse-whatsapp {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 85px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+
+
+    <!-- Enhanced Footer -->
+    <footer class="enhanced-footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Brand & Description -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand">
+                            <h5>
+                                <i class="bi bi-whatsapp me-2"></i>
+                                WhatsApp Platform
+                            </h5>
+                            <p>
+                                أرسل الفواتير عبر واتساب تلقائياً من أي نظام ERP في 5 دقائق فقط.
+                                يعمل مع SAP، Oracle، Odoo، وأكثر من 50 نظام آخر.
+                            </p>
+                            
+                            <!-- Social Media -->
+                            <div class="footer-social">
+                                <a href="#" class="social-icon" aria-label="Facebook">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="Twitter">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="LinkedIn">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="Instagram">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="YouTube">
+                                    <i class="bi bi-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <h6 class="footer-heading">المنتج</h6>
+                        <ul class="footer-links">
+                            <li>
+                                <a href="#features">
+                                    <i class="bi bi-arrow-left"></i>
+                                    المميزات
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#pricing">
+                                    <i class="bi bi-arrow-left"></i>
+                                    الأسعار
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#integrations">
+                                    <i class="bi bi-arrow-left"></i>
+                                    التكاملات
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#demo">
+                                    <i class="bi bi-arrow-left"></i>
+                                    عرض توضيحي
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/api/docs">
+                                    <i class="bi bi-arrow-left"></i>
+                                    API
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <h6 class="footer-heading">الشركة</h6>
+                        <ul class="footer-links">
+                            <li>
+                                <a href="/about">
+                                    <i class="bi bi-arrow-left"></i>
+                                    من نحن
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/blog">
+                                    <i class="bi bi-arrow-left"></i>
+                                    المدونة
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/careers">
+                                    <i class="bi bi-arrow-left"></i>
+                                    الوظائف
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/contact">
+                                    <i class="bi bi-arrow-left"></i>
+                                    اتصل بنا
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/partners">
+                                    <i class="bi bi-arrow-left"></i>
+                                    الشركاء
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="col-lg-4 col-md-6">
+                        <!-- Newsletter 
+                        <div class="newsletter-box">
+                            <h6>
+                                <i class="bi bi-envelope-fill me-2"></i>
+                                اشترك في النشرة الإخبارية
+                            </h6>
+                            <p>احصل على آخر التحديثات والعروض الحصرية</p>
+                            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                                <input 
+                                    type="email" 
+                                    placeholder="بريدك الإلكتروني" 
+                                    required
+                                    id="newsletterEmail"
+                                >
+                                <button type="submit">
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </form>
+                        </div> -->
+
+
+                        <!-- Contact Info -->
+                        <div class="mt-4">
+                            <h6 class="footer-heading">تواصل معنا</h6>
+                            <ul class="footer-links">
+                                <li>
+                                    <a href="mailto:info@globalodootech.com">
+                                        <i class="bi bi-envelope"></i>
+                                        info@globalodootech.com
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tel:+966123456789">
+                                        <i class="bi bi-telephone"></i>
+                                        +966 12 345 6789
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/support">
+                                        <i class="bi bi-headset"></i>
+                                        الدعم الفني
+                                    </a>
+                                </li>
+								
+                            </ul>
+                        </div>
+						
+					
+					
+                    </div>
+					<div class="footer-links">
+						<li><a href="login.html">تسجيل الدخول</a></li>
+						<li><a href="signup.html">إنشاء حساب</a></li>
+						<li><a href="/web">لوحة التحكم</a></li>
+					</div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p class="mb-0">
+                            © 2025 WhatsApp Business Platform. جميع الحقوق محفوظة.
+                            <span class="ms-2">
+                                صُنع بـ <i class="bi bi-heart-fill"></i> في السعودية
+                            </span>
+                        </p>
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="/privacy">سياسة الخصوصية</a>
+                        <a href="/terms">الشروط والأحكام</a>
+                        <a href="/security">الأمان</a>
+                        <a href="/gdpr">GDPR</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Float Button (Optional) -->
+    <a href="https://wa.me/966123456789" class="whatsapp-float" target="_blank" aria-label="تواصل عبر واتساب">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Enhanced Footer Script -->
+    <script src="back-to-top-enhanced.js"></script>
+
+</body>
+</html>
+	</footer>
+
+	<!-- Back to Top Button -->
+	<button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+		<i class="bi bi-arrow-up"></i>
+	</button>
+
+	<!-- WhatsApp Float Button -->
+	<a href="https://wa.me/966123456789" class="whatsapp-float" target="_blank">
+		<i class="bi bi-whatsapp"></i>
+	</a>
+
+    <!-- Footer 
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-whatsapp text-success fs-4"></i>
+                        WhatsApp Platform
+                    </h5>
+                    <p class="text-white-50">
+                        أرسل الفواتير عبر واتساب تلقائياً من أي نظام ERP في 5 دقائق فقط.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-youtube fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">المنتج</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#features" class="text-white-50 text-decoration-none">المميزات</a></li>
+                        <li class="mb-2"><a href="#pricing" class="text-white-50 text-decoration-none">الأسعار</a></li>
+                        <li class="mb-2"><a href="#integrations" class="text-white-50 text-decoration-none">التكاملات</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">API</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">الشركة</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">من نحن</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">المدونة</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الوظائف</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">الموارد</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">التوثيق</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الدروس</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الدعم</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الحالة</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">قانوني</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الخصوصية</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الشروط</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الأمان</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-white opacity-25">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="text-white-50 mb-0">© 2025 WhatsApp Platform. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-white-50 mb-0">
+                        صُنع بـ <i class="bi bi-heart-fill text-danger"></i> في السعودية
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer> -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Feature Modules -->
+    <script src="signup.js"></script>
+    <script src="contact-sales.js"></script>
+    
+    <!-- Main Application -->
+    <script src="main.js"></script>
+	<script src="back-to-top-enhanced.js"></script>
+
+</body>
+</html>

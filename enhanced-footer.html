@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Footer - WhatsApp Platform</title>
+    
+    <!-- Bootstrap 5 RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Enhanced Footer Styles */
+        .enhanced-footer {
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 50%, #25D366 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enhanced-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .footer-main {
+            padding: 60px 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            margin-bottom: 25px;
+        }
+
+        .footer-brand h5 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: #25D366;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: white;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer-links a i {
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover i {
+            opacity: 1;
+        }
+
+        /* Newsletter Section */
+        .newsletter-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+
+        .newsletter-box h6 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-box p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-form button {
+            padding: 12px 25px;
+            background: white;
+            color: #25D366;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #25D366;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .footer-copyright i {
+            color: #FF4B4B;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal-links a:hover {
+            color: white;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .back-to-top i {
+            font-size: 24px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-main {
+                padding: 40px 0 20px;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-legal-links {
+                justify-content: center;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .back-to-top i {
+                font-size: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Optional: WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse-whatsapp {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 85px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Demo Content (for scroll testing) -->
+    <div style="min-height: 150vh; padding: 100px 0;">
+        <div class="container text-center">
+            <h1 class="mb-4">Enhanced Footer Demo</h1>
+            <p class="lead mb-5">قم بالتمرير للأسفل لرؤية Footer و Back to Top Button</p>
+            
+            <!-- Some demo content -->
+            <div style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div class="card shadow-lg p-5">
+                    <h2>محتوى تجريبي</h2>
+                    <p>قم بالتمرير للأسفل...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Footer -->
+    <footer class="enhanced-footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Brand & Description -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand">
+                            <h5>
+                                <i class="bi bi-whatsapp me-2"></i>
+                                WhatsApp Platform
+                            </h5>
+                            <p>
+                                أرسل الفواتير عبر واتساب تلقائياً من أي نظام ERP في 5 دقائق فقط.
+                                يعمل مع SAP، Oracle، Odoo، وأكثر من 50 نظام آخر.
+                            </p>
+                            
+                            <!-- Social Media -->
+                            <div class="footer-social">
+                                <a href="#" class="social-icon" aria-label="Facebook">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="Twitter">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="LinkedIn">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="Instagram">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="YouTube">
+                                    <i class="bi bi-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <h6 class="footer-heading">المنتج</h6>
+                        <ul class="footer-links">
+                            <li>
+                                <a href="#features">
+                                    <i class="bi bi-arrow-left"></i>
+                                    المميزات
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#pricing">
+                                    <i class="bi bi-arrow-left"></i>
+                                    الأسعار
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#integrations">
+                                    <i class="bi bi-arrow-left"></i>
+                                    التكاملات
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#demo">
+                                    <i class="bi bi-arrow-left"></i>
+                                    عرض توضيحي
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/api/docs">
+                                    <i class="bi bi-arrow-left"></i>
+                                    API
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <h6 class="footer-heading">الشركة</h6>
+                        <ul class="footer-links">
+                            <li>
+                                <a href="/about">
+                                    <i class="bi bi-arrow-left"></i>
+                                    من نحن
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/blog">
+                                    <i class="bi bi-arrow-left"></i>
+                                    المدونة
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/careers">
+                                    <i class="bi bi-arrow-left"></i>
+                                    الوظائف
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/contact">
+                                    <i class="bi bi-arrow-left"></i>
+                                    اتصل بنا
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/partners">
+                                    <i class="bi bi-arrow-left"></i>
+                                    الشركاء
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="col-lg-4 col-md-6">
+                        <!-- Newsletter -->
+                        <div class="newsletter-box">
+                            <h6>
+                                <i class="bi bi-envelope-fill me-2"></i>
+                                اشترك في النشرة الإخبارية
+                            </h6>
+                            <p>احصل على آخر التحديثات والعروض الحصرية</p>
+                            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                                <input 
+                                    type="email" 
+                                    placeholder="بريدك الإلكتروني" 
+                                    required
+                                    id="newsletterEmail"
+                                >
+                                <button type="submit">
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="mt-4">
+                            <h6 class="footer-heading">تواصل معنا</h6>
+                            <ul class="footer-links">
+                                <li>
+                                    <a href="mailto:info@globalodootech.com">
+                                        <i class="bi bi-envelope"></i>
+                                        info@globalodootech.com
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tel:+966123456789">
+                                        <i class="bi bi-telephone"></i>
+                                        +966 12 345 6789
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/support">
+                                        <i class="bi bi-headset"></i>
+                                        الدعم الفني
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p class="mb-0">
+                            © 2025 WhatsApp Business Platform. جميع الحقوق محفوظة.
+                            <span class="ms-2">
+                                صُنع بـ <i class="bi bi-heart-fill"></i> في السعودية
+                            </span>
+                        </p>
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="/privacy">سياسة الخصوصية</a>
+                        <a href="/terms">الشروط والأحكام</a>
+                        <a href="/security">الأمان</a>
+                        <a href="/gdpr">GDPR</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Float Button (Optional) -->
+    <a href="https://wa.me/966123456789" class="whatsapp-float" target="_blank" aria-label="تواصل عبر واتساب">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Enhanced Footer Script -->
+    <script src="back-to-top-enhanced.js"></script>
+
+</body>
+</html>

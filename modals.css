@@ -1,0 +1,461 @@
+/**
+ * MODALS.CSS - WhatsApp Business Platform
+ * تنسيقات النوافذ المنبثقة والنماذج
+ * 
+ * @version 2.1
+ * @author Abdullah
+ */
+
+/* ========================================
+   Modal Base Styles
+   ======================================== */
+
+.modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.modal-header .modal-title {
+    font-size: 1.5rem;
+    color: var(--primary-dark, #1a1a1a);
+}
+
+.modal-header .btn-close {
+    padding: 0.75rem;
+    margin: -0.75rem -1rem -0.75rem auto;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-backdrop.show {
+    opacity: 0.6;
+}
+
+/* ========================================
+   Signup Modal - Steps
+   ======================================== */
+
+.signup-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    position: relative;
+}
+
+.signup-steps::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 15%;
+    left: 15%;
+    height: 2px;
+    background: linear-gradient(to left, #e0e0e0 0%, #e0e0e0 100%);
+    z-index: 0;
+}
+
+.signup-steps .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.signup-steps .step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.signup-steps .step-label {
+    font-size: 0.875rem;
+    color: #999;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Active Step */
+.signup-steps .step.active .step-number {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.signup-steps .step.active .step-label {
+    color: #25D366;
+    font-weight: 700;
+}
+
+/* Completed Step */
+.signup-steps .step.completed .step-number {
+    background: #25D366;
+    color: #fff;
+}
+
+.signup-steps .step.completed .step-number::after {
+    content: '\F26B'; /* Bootstrap icon check */
+    font-family: 'bootstrap-icons';
+    position: absolute;
+}
+
+.signup-steps .step.completed .step-label {
+    color: #25D366;
+}
+
+/* ========================================
+   Form Styles
+   ======================================== */
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary, #333);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #25D366;
+    box-shadow: 0 0 0 0.2rem rgba(37, 211, 102, 0.15);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+    background-image: none;
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+/* Textarea */
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ========================================
+   Button Styles in Modals
+   ======================================== */
+
+.modal-body .btn {
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.modal-body .btn-success {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border: none;
+}
+
+.modal-body .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+}
+
+.modal-body .btn-outline-secondary {
+    border: 2px solid #e0e0e0;
+    color: #666;
+}
+
+.modal-body .btn-outline-secondary:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+.modal-body .btn-link {
+    color: #25D366;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.modal-body .btn-link:hover {
+    color: #128C7E;
+    text-decoration: underline;
+}
+
+/* ========================================
+   Alert Messages in Modals
+   ======================================== */
+
+.modal-body .alert {
+    border-radius: 8px;
+    border: none;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.modal-body .alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+}
+
+.modal-body .alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+}
+
+.modal-body .alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    color: #0c5460;
+}
+
+/* ========================================
+   Feature Icon Box (in Contact Modal)
+   ======================================== */
+
+.feature-icon-box {
+    padding: 1rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    transition: all 0.3s ease;
+}
+
+.feature-icon-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon-box i {
+    transition: transform 0.3s ease;
+}
+
+.feature-icon-box:hover i {
+    transform: scale(1.1);
+}
+
+.feature-icon-box h6 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-primary, #333);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Loading Spinner
+   ======================================== */
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* ========================================
+   Step Content Transitions
+   ======================================== */
+
+.step-content {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-header {
+        padding: 1rem 1.5rem;
+    }
+
+    .modal-header .modal-title {
+        font-size: 1.25rem;
+    }
+
+    .signup-steps {
+        padding: 1rem 0;
+    }
+
+    .signup-steps .step-number {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .signup-steps .step-label {
+        font-size: 0.75rem;
+    }
+
+    .feature-icon-box {
+        padding: 0.75rem;
+    }
+
+    .feature-icon-box i {
+        font-size: 2rem !important;
+    }
+
+    .feature-icon-box h6 {
+        font-size: 0.8rem;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.95rem;
+    }
+
+    .modal-body .btn {
+        padding: 0.65rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* ========================================
+   RTL Support
+   ======================================== */
+
+[dir="rtl"] .modal-header .btn-close {
+    margin: -0.75rem auto -0.75rem -1rem;
+}
+
+[dir="rtl"] .signup-steps::before {
+    right: 15%;
+    left: 15%;
+}
+
+/* ========================================
+   Dark Mode Support (Optional)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+    .modal-content {
+        background: #2a2a2a;
+        color: #fff;
+    }
+
+    .modal-header {
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-header .modal-title {
+        color: #fff;
+    }
+
+    .form-label {
+        color: #e0e0e0;
+    }
+
+    .form-control,
+    .form-select {
+        background: #1a1a1a;
+        border-color: #444;
+        color: #fff;
+    }
+
+    .form-control::placeholder {
+        color: #777;
+    }
+
+    .feature-icon-box {
+        background: linear-gradient(135deg, #333 0%, #2a2a2a 100%);
+    }
+
+    .feature-icon-box h6 {
+        color: #e0e0e0;
+    }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+.modal:focus {
+    outline: none;
+}
+
+.form-control:focus,
+.form-select:focus,
+.btn:focus {
+    outline: none;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .form-control,
+    .form-select {
+        border-width: 3px;
+    }
+
+    .btn {
+        border-width: 3px;
+    }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+/* Pulse animation for active step */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.signup-steps .step.active .step-number {
+    animation: pulse 2s infinite;
+}
